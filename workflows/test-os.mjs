@@ -30,5 +30,9 @@ try{
  assert.equal(run(['show',child.id]).version,child.version);
  assert.equal(run(['check']).total,2);
  const html=run(['dashboard']);assert.ok(html.includes('&lt;script&gt;test'));assert.ok(!html.includes('<script>test'));
+ for(const [domain,owner] of [['general','manager'],['learning','learning']]){
+  const result=run(['create',put({...task,id:'sample-'+domain,domain})]);
+  assert.equal(run(['show',result.id]).task.owner,owner);
+ }
  console.log(JSON.stringify({cli_cases:count,core_cases:14}));
 }finally{fs.rmSync(dir,{recursive:true,force:true});}

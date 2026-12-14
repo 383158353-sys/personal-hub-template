@@ -1,10 +1,10 @@
 // Personal Hub v1: pure task rules; no network, scheduling or side effects.
-function route(domain){const routes={creative:"creative",research:"research",english:"english",software:"engineering",radar:"research",school:"manager",life:"manager",system:"manager"};return routes[domain]||"manager";}
+function route(domain){const routes={general:"manager",learning:"learning",creative:"creative",research:"research",english:"english",software:"engineering",radar:"research",school:"manager",life:"manager",system:"manager"};return routes[domain]||"manager";}
 
 function validate(task){
  const errors=[];
  const states=["queued","running","waiting","review","verified","cancelled"];
- const domains=["creative","research","english","software","radar","school","life","system"];
+ const domains=["general","learning","creative","research","english","software","radar","school","life","system"];
  const nonempty=x=>typeof x==="string"&&x.trim().length>0;
  if(!task||typeof task!=="object"||Array.isArray(task))return ["task must be an object"];
  for(const k of ["id","goal","project","next","acceptance","source","updated"])if(!nonempty(task[k]))errors.push("missing "+k);
