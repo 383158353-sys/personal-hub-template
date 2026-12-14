@@ -1,0 +1,18 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+secrets/
+private-local/
+*.pem
+*.key
+*.dmg
+*.pkg
+*.zip
+node_modules/
+.venv/
+
+# Personal Hub local-only outputs and locks
+/hub-dashboard.html
+/tasks/.write-lock/
+/tasks/*.tmp
