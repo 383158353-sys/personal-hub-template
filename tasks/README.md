@@ -10,7 +10,7 @@
   "id":"example-20261126-review",
   "goal":"核对一个合成示例",
   "project":"示例项目",
-  "domain":"system",
+  "domain":"general",
   "owner":"manager",
   "state":"queued",
   "priority":"normal",
@@ -23,7 +23,7 @@
   "evidence":[]
 }
 ```
-domain: creative / research / english / software / radar / school / life / system。
+domain: general / research / learning / creative / software / radar。旧值 english、school、life、system 继续支持。详见[职责表](../agents/README.md)。
 priority: high / normal / low，由 日程协调者 结合正式目标协调，不因 AI 建议擅造 DDL。due 非空时须有 due_source（用户或官方确认及来源）；waiting 须有 trigger（等待对象、触发条件和行动）；verified 须有 evidence、verified_by、verified_at。evidence 是核查链接或可复现测试/用户确认摘要，不能以字段存在替代事实核验。
 状态：queued → running → review → verified；等待可转 waiting，条件满足后 queued/running；review 失败返回 running；可撤销未完成事项；已验证/取消终态若需重开建立关联新卡。未满足依赖（包含缺失卡）不可开始执行。running 只用于实际正在执行的工作，不表示后台运行或其他客户端已接单。
 命令：仓库根目录运行 node workflows/task-cli.mjs selftest 或 node workflows/task-cli.mjs check 或 node workflows/task-cli.mjs ready。只读检查，不会执行任务、创建提醒或写入仓库。新会话先按 AGENTS.md 读取上下文。
